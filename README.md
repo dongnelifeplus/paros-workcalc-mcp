@@ -74,6 +74,21 @@ claude mcp add --transport http paros-workcalc https://mcp.parosmediahub.com/mcp
 }
 ```
 
+**Local stdio (optional)**
+
+Some desktop clients only launch local processes. The same worker also runs over stdio through the bundled bridge:
+
+```json
+{
+  "mcpServers": {
+    "paros-workcalc": {
+      "command": "node",
+      "args": ["/absolute/path/to/paros-workcalc-mcp/mcp-stdio.mjs"]
+    }
+  }
+}
+```
+
 **Raw JSON-RPC check**
 
 ```bash
@@ -121,7 +136,8 @@ node test.mjs
 ```
 _worker.js        the whole server: calculators, JSON-RPC, docs and landing pages
 dist/             deploy folder for Cloudflare Pages
-test.mjs          58 golden-case and JSON-RPC tests
+mcp-stdio.mjs     stdio bridge for local clients
+ test.mjs          58 golden-case and JSON-RPC tests
 server.json       Official MCP Registry metadata
 glama.json        Glama registry maintainer file
 assets/icon-600.png
